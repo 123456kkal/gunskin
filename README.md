@@ -83,4 +83,8 @@ Mod Menu → 刀具换模 → 填物品 id（拿在手上打开会自动填）�
 
 ## 许可
 
-All Rights Reserved。见 [LICENSE](LICENSE)。
+MIT License，见 [LICENSE](LICENSE)。
+
+## License
+
+MIT — see [LICENSE](LICENSE).
