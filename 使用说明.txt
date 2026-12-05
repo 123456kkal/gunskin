@@ -1,0 +1,31 @@
+刀具换模 1.7.0 (客户端,Minecraft 26.3 Fabric,需要 Fabric API;设置界面需要 Mod Menu)
+
+编译: 和之前的模组一样,gradle build,产物是 build/libs/gunskin-1.7.0.jar
+
+放模型: config/gunskin/models/<随便起个名字>/  (第一次启动会自动生成,里面有示例 example_blade)
+每个文件夹放这几样(文件名随意,按内容识别):
+  1. 几何模型   TACZ 刀包 assets/<包名>/geo_models/gun/xxx_geo.json
+  2. 贴图       TACZ 刀包 assets/<包名>/textures/gun/uv/xxx.png   (只放一张)
+  3. 动画       TACZ 刀包 assets/<包名>/animations/xxx.animation.json
+     通用动画可以一起放进来,文件名里带 default,会被专用动画覆盖
+  4. 可选 gunskin.json 微调: {"offset":[0,0,0], "scale":1.0, "hide":["要隐藏的骨骼名"]}
+     offset 单位是像素: x 向右, y 向上, z 向后
+
+绑定: Mod Menu -> 刀具换模 -> 填物品 id(拿在手上打开会自动填) -> 选模型 -> 绑定
+
+按键: H 检视(可在 按键绑定 里改); 左键挥砍(按住可连续挥,每第三下是重击); 右键重击
+
+目前不支持: .gltf 动画、poly_mesh 网格模型、第三人称
+横扫攻击的刀光和声音已去掉。
+
+音效:
+  1. 把刀包的 .ogg (一般在 assets/<包名>/tacz_sounds/ 里) 放进对应的模型文件夹
+  2. 重启游戏,或在本模组设置里点"导入/重新加载"
+  3. 游戏 选项 -> 资源包 里启用 gunskin_sounds (只需一次;换了声音后按 F3+T 或重新应用资源包)
+  按动画里写的音效名匹配;没有写的按文件名关键词: draw 掏刀, swing/slash/attack 挥砍, heavy/stab 重击, hit/flesh 命中
+
+自动导入刀包:
+  把刀包 zip / jar 放进 config/gunskin/import/ ,重启或点"导入/重新加载"。
+  版本不对的刀包模组不要放在 mods 里(游戏会在启动前就报错),放到 import 文件夹。
+  mods/ 里没有被游戏加载的刀包会自动移到 import/; 全部提取成功后删除原包(设置里可关)。
+  提取不完整(缺文件、gltf 动画)的包会保留。tacz/ 里的包只读不动。

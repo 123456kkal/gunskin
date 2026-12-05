@@ -1,0 +1,20 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+dependencyResolutionManagement {
+    // Loom 会自己往项目里加仓库,不能设成 FAIL_ON_PROJECT_REPOS
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        maven { url = 'https://maven.aliyun.com/repository/central' }
+        mavenCentral()
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://maven.terraformersmc.com/releases/' }
+        // Minecraft 官方库(freetype / authlib / brigadier 等)只在这里
+        maven { url = 'https://libraries.minecraft.net/' }
+    }
+}
+rootProject.name = 'gunskin'
